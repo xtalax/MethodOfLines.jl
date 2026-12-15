@@ -26,8 +26,6 @@ import StaticArrays
 using StaticArrays: SVector
 import Interpolations
 using Interpolations: Gridded, Linear, interpolate
-import Latexify
-using Latexify: latexify
 import PrecompileTools
 using PrecompileTools: @compile_workload, @setup_workload
 import DomainSets
