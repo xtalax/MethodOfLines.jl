@@ -205,6 +205,15 @@ function Base.lastindex(
     )
 end
 
+"""
+    show_equations(eqs)
+
+Display `eqs` for `display(::PDESolution)`: as LaTeX when Latexify is loaded (the
+`MethodOfLinesLatexifyExt` extension), otherwise as they are. Latexify is a weak dependency because
+its releases before 0.17 depend on the AGPL Ghostscript_jll.
+"""
+show_equations(eqs) = display(eqs)
+
 function Base.display(
         pdesol::SciMLBase.PDESolution{
             T, N, S, D,
@@ -237,9 +246,9 @@ function Base.display(
     end
     println("  From system:")
     println("    Equations:")
-    latexify(sys.eqs) |> display
+    show_equations(sys.eqs)
     println("    Boundary/Initial Conditions:")
-    return latexify(sys.bcs) |> display
+    return show_equations(sys.bcs)
 end
 
 #=
